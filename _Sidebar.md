@@ -5,7 +5,7 @@
 * [Usage][usage]
 
 ## API Reference
-[dsdrive_api][dsdrive]
+* [dsdrive_api][dsdrive]
 
 [home]: https://github.com/TWTom041/DiscordFS-SFTP/wiki
 [install]: https://github.com/TWTom041/DiscordFS-SFTP/wiki/Installation
