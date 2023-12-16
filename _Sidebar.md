@@ -1,13 +1,13 @@
 # DiscordFS-SFTP wiki
-## Home
+### 🏠 **Home**
 * [Home][home]
 
-## Introduction
+### 🤝 **Introduction**
 * [Installation][install]
 * [Configuration][config]
 * [Usage][usage]
 
-## API Reference
+### ⚙️ **API Reference**
 * [dsdrive_api][dsdrive]
 
 [home]: https://github.com/TWTom041/DiscordFS-SFTP/wiki
