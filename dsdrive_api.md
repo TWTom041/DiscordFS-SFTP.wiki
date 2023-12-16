@@ -53,7 +53,6 @@ A file-like object that can be used to read and write files on DSdrive.
 
 ### Attributes
 
-- **url (str):** The URL of the file.
 - **path (str):** The path of the file.
 - **dsdrive (DSdriveApi):** The DSdriveApi object.
 - **mode (str):** The mode of the file.
@@ -62,15 +61,15 @@ A file-like object that can be used to read and write files on DSdrive.
 
 ### Methods
 
-#### `__init__(self, url: str, path: str, dsdrive: DSdriveApi, mode: str = "r") -> None`
+#### `__init__(self, url: str, path: str, dsdrive: DSdriveApi, mode: str = "r", zero_size=False) -> None`
 
 Creates a DSFile object.
 
 **Parameters**
-- **url (str):** The URL of the file.
 - **path (str):** The path of the file.
 - **dsdrive (DSdriveApi):** The DSdriveApi object.
 - **mode (str):** The mode of the file.
+- **zero_size (bool):** Whether the file is empty
 
 #### `readable(self) -> bool`
 
