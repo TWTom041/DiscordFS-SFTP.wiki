@@ -13,4 +13,4 @@ If you've configured the config file, you should be safe using this, if not conf
     sftp -P <PORT> user@<HOST>
     ```
 
-If you want to implement your own new features, you can use the **DiscordFS** object from `discord_fs.py`. It is a subclass from `fs.base.FS`. Or you can use DSdriveApi object for lower level customization.
+If you want to implement your own new features, you can use the **DiscordFS** object from `discord_fs.py`. It is a subclass from `fs.base.FS`. Or you can use **DSdriveApi** object for lower level customization.
