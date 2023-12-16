@@ -1,3 +1,4 @@
+# DiscordFS-SFTP wiki
 ## Introduction
 * [Home][home]
 * [Installation][install]
