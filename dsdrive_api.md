@@ -13,29 +13,39 @@ A tool to send data to multiple webhooks.
 
 #### `__init__(self, hooks: List[str]) -> None`
 
-Initialize the HookTool with a list of webhook URLs.
+Initializes the HookTool with a list of webhook URLs.
+
+**Parameters**
+- **hooks (List[str]):** A list of webhook URLs.
 
 #### `get_hook(self) -> str`
 
-Get the current webhook URL.
+Gets the current webhook URL.
+
+**Returns**
+- str: The current webhook URL.
 
 #### `send(self, *args, **kwargs) -> requests.Response`
 
-Send data to the current webhook URL, handling rate limits.
+Sends data to the current webhook URL, handling rate limits.
 
+**Parameters**
 - **args:** Arguments to be passed to `requests.post`.
 - **kwargs:** Keyword arguments to be passed to `requests.post`.
 
-Returns: `requests.Response` - The response of the request.
+**Returns**
+- requests.Response: The response of the request.
 
 #### `get(self, *args, **kwargs) -> requests.Response`
 
-Send a GET request to a URL, handling rate limits and nothing.
+Sends a GET request to a URL, handling rate limits and nothing.
 
+**Parameters**
 - **args:** Arguments to be passed to `requests.get`.
 - **kwargs:** Keyword arguments to be passed to `requests.get`.
 
-Returns: `requests.Response` - The response of the request.
+**Returns**
+- requests.Response: The response of the request.
 
 ## DSFile Class
 
@@ -54,39 +64,57 @@ A file-like object that can be used to read and write files on DSdrive.
 
 #### `__init__(self, url: str, path: str, dsdrive: DSdriveApi, mode: str = "r") -> None`
 
-Create a DSFile object.
+Creates a DSFile object.
+
+**Parameters**
+- **url (str):** The URL of the file.
+- **path (str):** The path of the file.
+- **dsdrive (DSdriveApi):** The DSdriveApi object.
+- **mode (str):** The mode of the file.
 
 #### `readable(self) -> bool`
 
-Whether the file is readable.
+Checks whether the file is readable.
+
+**Returns**
+- bool: True if the file is readable, False otherwise.
 
 #### `writable(self) -> bool`
 
-Whether the file is writable.
+Checks whether the file is writable.
+
+**Returns**
+- bool: True if the file is writable, False otherwise.
 
 #### `read(self, size: int = -1) -> bytes`
 
-Read the file.
+Reads the file.
 
-- **size (int):** The number of bytes to read. If -1, read the whole file.
+**Parameters**
+- **size (int):** The number of bytes to read. If -1, reads the whole file.
 
-Returns: `bytes` - The bytes read.
+**Returns**
+- bytes: The bytes read.
 
-Raises: `OSError` - If the file is not readable.
+**Raises**
+- OSError: If the file is not readable.
 
 #### `write(self, b: bytes) -> int`
 
-Write to the file.
+Writes to the file.
 
+**Parameters**
 - **b (bytes):** The bytes to write.
 
-Returns: `int` - The number of bytes written.
+**Returns**
+- int: The number of bytes written.
 
-Raises: `OSError` - If the file is not writable.
+**Raises**
+- OSError: If the file is not writable.
 
 #### `close(self) -> None`
 
-Close the file and send the file to DSdrive if the file is writable.
+Closes the file and sends the file to DSdrive if the file is writable.
 
 ## DSdriveApi Class
 
@@ -102,64 +130,64 @@ A class to interact with Discord's file storage system.
 
 #### `__init__(self, url: str, hook: HookTool) -> None`
 
-Create a DSdriveApi object, creates the root directory if it doesn't exist.
+Creates a DSdriveApi object, creates the root directory if it doesn't exist.
+
+**Parameters**
+- **url (str):** The URL of the MongoDB database.
+- **hook (HookTool):** The HookTool object.
 
 #### `clear(self) -> None`
 
-Clear the database safely.
+Clears the database safely.
 
 #### `path_splitter(self, path: str) -> List[str]`
 
-Split a path into a list of directories.
+Splits a path into a list of directories.
 
 #### `makedirs(self, paths: List[str], allow_many: bool = False, exist_ok: bool = False) -> Union[int, ObjectID]`
 
-Create directories.
+Creates directories.
 
 #### `find(self, paths: List[str], return_obj: bool = False) -> Union[int, ObjectID, dict]`
 
-Find a path.
+Finds a path.
 
 #### `send_file(self, path: str, file_obj: Union[str, BytesIO, DSFile] = None) -> None`
 
-Send a file to DSdrive.
+Sends a file to DSdrive.
 
 #### `open_binary(self, path: str, mode: str) -> DSFile`
 
-Open a file.
+Opens a file.
 
 #### `get_file_urls(self, path: str) -> List[str]`
 
-Get the URLs of a file.
+Gets the URLs of a file.
 
 #### `download_file(self, path_src: str, path_dst: Optional[str] = None) -> None`
 
-Download a file from Discord to the local filesystem.
+Downloads a file from Discord to the local filesystem.
 
 #### `list_dir(self, path: str) -> Union[bool, NoneType, list, int]`
 
-List a directory.
+Lists a directory.
 
 #### `remove_file(self, path: str) -> int`
 
-Remove a file.
+Removes a file.
 
 #### `remove_dir(self, path: str) -> int`
 
-Remove a directory.
+Removes a directory.
 
 #### `remove_tree(self, path: str) -> int`
 
-Remove a tree (not implemented).
+Removes a tree (not implemented).
 
 #### `get_info(self, path: str) -> Union[int, dict]`
 
-Get the info of a file or directory.
+Gets the info of a file or directory.
 
 #### `set_info(self, path: str, info: dict) -> int`
 
-Set the info of a file or directory.
-
-## Main Block
-
-The main block contains an example usage of the DSdriveApi and HookTool classes. The example involves creating instances, sending files, and performing various file operations.
+Sets the info of a file or directory.
